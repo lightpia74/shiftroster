@@ -237,7 +237,7 @@
   window.__SR_DEMO_MSG__={
     wm:"체험판 — 교대근무킷 정식판 아님",
     employees:"체험판은 직원 3명까지 등록할 수 있습니다 (정식판은 제한 없음 · 크몽 15,000원)",
-    sample:"예시 3명을 채웠습니다 — [② 월간 근무표]에서 근무표·경고를 확인하세요 (체험판: 직원 3명 제한)",
+    sample:"예시 3명(주간·야간 2교대)을 채웠습니다 — [② 월간 근무표]에서 근무표·경고를 확인하세요 (체험판: 직원 3명 제한)",
     csv:"CSV 내보내기는 정식판 기능입니다 (크몽 15,000원)",
     backup:"JSON 백업·복원은 정식판 기능입니다 (크몽 15,000원)"
   };
@@ -1267,14 +1267,22 @@ var SAMPLE_ROSTER={
   'e4':'ODEENNOODEENNOODEENNOODEENNOODE',
   'e5':'WWWWOOWWWWWOOWWWWWOOWWWWWOOWWWW'
 };
+/* 3명 예시(DEMO): 주간(D) 1·야간(N) 1 필요 — 매일 D·N 충족, 야간→주간 1건·52시간 1건 */
+var DEMO_SAMPLE_ROSTER={
+  'e1':'DDDDOODDDDDOODDDDDOODDDDDOODDDD',
+  'e2':'NNNODDNNNNEDDONNNODDONNNODDONNN',
+  'e3':'NDONNNNOOONNNNOOONNNNOOONNNNOOO'
+};
 function loadSample(){
   var st=defaultSettings();
   st.company='해든요양원'; st.rep='정미숙'; st.bizNo='123-45-67890'; st.addr='서울시 송파구 ○○로 12'; st.tel='02-000-0000'; st.ym='2026-12';
+  if(DEMO) st.need={D:1,E:0,N:1};
   S.settings=st;
   var n=DEMO?DEMO_MAX_EMPLOYEES:SAMPLE_EMPLOYEES.length;
   S.employees=SAMPLE_EMPLOYEES.slice(0,n).map(normEmployee);
   S.roster={'2026-12':{}};
-  S.employees.forEach(function(e){ S.roster['2026-12'][e.id]=SAMPLE_ROSTER[e.id].split(''); });
+  var sampleRos=DEMO?DEMO_SAMPLE_ROSTER:SAMPLE_ROSTER;
+  S.employees.forEach(function(e){ S.roster['2026-12'][e.id]=sampleRos[e.id].split(''); });
   lastDeleted=null; editingId=null;
   saveAll(); resetEmpForm(); renderAll();
   toast(DM.sample||('예시 '+n+'명을 채웠습니다 — [② 월간 근무표]에서 근무표·경고를 확인하세요'));
